@@ -85,6 +85,11 @@ These codebases simulate quantization (fake quant), so this group reports **accu
 1. Group A on 1B and 3B: perplexity, then vLLM speed and memory, plus zero-shot tasks. This gives the first comparison table for the meeting.
 2. Group B (SmoothQuant), which reuses the same tools.
 3. Group C: SpinQuant environment (RTN W4A4, QuaRot-via-SpinQuant, SpinQuant), then official QuaRot, then DuQuant.
+   - Status 2026-11-14: tasks 1–2 done (perplexity and cost); task 3 (zero-shot) running.
+   - Official QuaRot and DuQuant (tasks 4–5): run after the mentor meeting. They are an extension beyond the original plan (Salem's decision, 2026-11-14).
+4. Next phase, to discuss with the mentor: quantization-aware training (QAT). The motivation, candidate methods, GPU-memory limits and a first plan are in the report (`docs/report/report.tex`, section "Next step: quantization-aware training").
+   - Main constraint: full QAT of the 3B does not fit in 24 GB (about 16 bytes per parameter with AdamW), so it needs a block-wise, low-rank or scales-only method.
+   - Our fake-quantized training also ran at 25 s per 2048-token window on the 1B. That must be profiled before any QAT run.
 
 ## Decisions log
 
